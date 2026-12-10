@@ -63,4 +63,12 @@
 		<plugins>
 		</plugins>
 	</build>
+
+	<distributionManagement>
+		<repository>
+			<id>messaging-service</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/kodibharadwaj/messaging-service</url>
+		</repository>
+	</distributionManagement>
 </project>
