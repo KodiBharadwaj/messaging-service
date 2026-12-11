@@ -11,6 +11,7 @@ import com.messaging.service.core.MessageCodec;
 import com.messaging.service.core.MessageListenerManager;
 import com.messaging.service.rabbitmq.RabbitBrokerAdapter;
 
+import com.messaging.service.sqs.SqsBrokerAdapter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -78,6 +79,15 @@ public class MessagingAutoConfiguration {
         @Bean(destroyMethod = "close")
         RabbitBrokerAdapter rabbitBrokerAdapter() {
             return new RabbitBrokerAdapter();
+        }
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = "software.amazon.awssdk.services.sqs.SqsClient")
+    static class SqsConfiguration {
+        @Bean(destroyMethod = "close")
+        SqsBrokerAdapter sqsBrokerAdapter() {
+            return new SqsBrokerAdapter();
         }
     }
 }

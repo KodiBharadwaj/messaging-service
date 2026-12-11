@@ -15,7 +15,46 @@ public class BrokerProperties {
     private String virtualHost = "/";
     /** Rabbit mq only: use Tls(needed for port 5671. e.g: cloudAMQP) */
     private boolean ssl;
+
+    /** SQS only */
+    private String accessKey;
+    private String secretKey;
+    private String region;
+    /** endpoint override (e.g: localstack) */
+    private String endPoint;
     private List<DestinationProperties> destination = new ArrayList<>();
+
+    public String getAccessKey() {
+        return accessKey;
+    }
+
+    public void setAccessKey(String accessKey) {
+        this.accessKey = accessKey;
+    }
+
+    public String getSecretKey() {
+        return secretKey;
+    }
+
+    public void setSecretKey(String secretKey) {
+        this.secretKey = secretKey;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public void setRegion(String region) {
+        this.region = region;
+    }
+
+    public String getEndPoint() {
+        return endPoint;
+    }
+
+    public void setEndPoint(String endPoint) {
+        this.endPoint = endPoint;
+    }
 
     public BrokerType brokerType() {
         return BrokerType.fromValue(type);

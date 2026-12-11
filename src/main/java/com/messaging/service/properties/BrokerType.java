@@ -1,7 +1,7 @@
 package com.messaging.service.properties;
 
 public enum BrokerType {
-    ARTEMIS, RABBITMQ;
+    ARTEMIS, RABBITMQ, SQS;
 
     public static BrokerType fromValue(String value) {
         if (value != null) {
@@ -15,6 +15,6 @@ public enum BrokerType {
                 return RABBITMQ;
             }
         }
-        throw new IllegalArgumentException("Unsupported broker type '" + value + "'. Supported: artemis, rabbitmq");
+        throw new IllegalArgumentException("Unsupported broker type '" + value + "'. Supported: artemis, rabbitmq, Aws Sqs");
     }
 }
