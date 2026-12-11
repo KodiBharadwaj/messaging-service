@@ -52,6 +52,18 @@ public class RabbitBrokerAdapter implements BrokerAdapter {
             if (broker.getVirtualHost() != null) {
                 cf.setVirtualHost(broker.getVirtualHost());
             }
+            if (broker.isSsl() || broker.portOrDefault() == 5671) {
+                try {
+                    // TLS using JVM default trust store, with hostname verification
+                    javax.net.ssl.SSLContext ctx = javax.net.ssl.SSLContext.getInstance("TLSv1.2");
+                    ctx.init(null, null, null);
+                    cf.getRabbitConnectionFactory().useSslProtocol(ctx);
+                    cf.getRabbitConnectionFactory().enableHostnameVerification();
+                }
+                catch (java.security.GeneralSecurityException ex) {
+                    throw new IllegalStateException("Could not initialise TLS for broker " + broker.getName(), ex);
+                }
+            }
             return cf;
         });
     }

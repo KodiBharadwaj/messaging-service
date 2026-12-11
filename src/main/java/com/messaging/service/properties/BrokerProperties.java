@@ -13,6 +13,8 @@ public class BrokerProperties {
     private String password;
     /** RabbitMq only */
     private String virtualHost = "/";
+    /** Rabbit mq only: use Tls(needed for port 5671. e.g: cloudAMQP) */
+    private boolean ssl;
     private List<DestinationProperties> destination = new ArrayList<>();
 
     public BrokerType brokerType() {
@@ -88,6 +90,14 @@ public class BrokerProperties {
 
     public void setDestination(List<DestinationProperties> destination) {
         this.destination = destination;
+    }
+
+    public boolean isSsl() {
+        return ssl;
+    }
+
+    public void setSsl(boolean ssl) {
+        this.ssl = ssl;
     }
 
     public DestinationProperties destinationOrDefault(final String destinationName) {
